@@ -10,7 +10,7 @@ IP gives you a browser client for it.
 
 | Piece | Where | Role |
 |---|---|---|
-| **Cloud SQL for PostgreSQL** | private IP, peered to `postgres-vpc` | `postgres-instance`, PostgreSQL 18, `db-f1-micro`, automated backups, Sunday 03:00 maintenance window; no public IP |
+| **Cloud SQL for PostgreSQL** | private IP, peered to `postgres-vpc` | `postgres-instance`, PostgreSQL 18, Enterprise edition, `db-f1-micro`, automated backups, Sunday 03:00 maintenance window; no public IP |
 | **Private service access** | `postgres-vpc` | a reserved /16 range peered to Google's service network, which is where the instance's private IP comes from |
 | **Cloud DNS private zone** | visible to `postgres-vpc` | `internal.db-zone.local`, with `postgres.internal.db-zone.local` pointing at the instance |
 | **pgweb-vm** | `postgres-subnet`, public IP | Ubuntu 26.04, `e2-small`, `us-central1-a`; loads Pagila, then serves pgweb 0.17.0 on port 80 |
@@ -148,9 +148,11 @@ service access peering.
 
 ## Notes
 
-- **Lab only.** pgweb is open to the internet over plain HTTP with no
-  sign-in of its own and runs as root, SSH is open from anywhere, the
-  database password is in the VM's startup script metadata, and the VM runs
-  as the same service account as Terraform with the `cloud-platform` scope.
-  Restrict the firewall rules and use a narrower VM service account for
-  anything more.
+- **Lab only.** Anyone on the internet can open pgweb's connection page.
+  pgweb's own HTTP basic auth (`--auth-user`, `--auth-pass`) isn't turned
+  on, so the database password is the only thing in the way, and it crosses
+  the internet in plain HTTP. pgweb runs as root.
+- SSH is open from anywhere, the database password is in the VM's startup
+  script metadata, and the VM runs as the same service account as Terraform
+  with the `cloud-platform` scope. Restrict the firewall rules and use a
+  narrower VM service account for anything more.
