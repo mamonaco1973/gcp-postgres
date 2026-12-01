@@ -5,10 +5,23 @@
 # Intended for use on a newly provisioned GCP VM.
 # ----------------------------------------------------------------------------------
 
+# -------------------------------------------------
+# USE THE REGIONAL GCE MIRROR FOR SECURITY UPDATES
+# -------------------------------------------------
+# The image already pulls the main archive from <region>.gce.archive.ubuntu.com
+# but still sends security updates to security.ubuntu.com. Point security at
+# the same mirror (it carries -security too) so a slow or unreachable
+# security.ubuntu.com can't stall apt for the whole boot.
+APT_SOURCES="/etc/apt/sources.list.d/ubuntu.sources"
+GCE_MIRROR=$(grep -m1 -o 'http://[a-z0-9-]*\.gce\.archive\.ubuntu\.com' "$APT_SOURCES")
+if [ -n "$GCE_MIRROR" ]; then
+  sed -i "s#http://security.ubuntu.com#$GCE_MIRROR#g" "$APT_SOURCES"
+fi
+
 # -------------------------------
 # UPDATE AND INSTALL DEPENDENCIES
 # -------------------------------
-apt update -y                           # Update APT package index (suppress confirmation)
+apt update -y                          # Update APT package index (suppress confirmation)
 apt install -y postgresql-client unzip  # Install PostgreSQL CLI and unzip tool (non-interactive)
 
 # -----------------------------------------------
