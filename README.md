@@ -80,30 +80,34 @@ cd gcp-postgres
 ```
 
 Everything deploys to `us-central1`. `apply.sh` ends by running
-`validate.sh`, which waits for pgweb to answer (up to 15 minutes) and prints:
+`validate.sh`, which waits for pgweb to answer (up to 15 minutes), reads
+the password from Secret Manager, and prints the fields for pgweb's sign-in
+form:
 
 ```
-===============================================================================
-BUILD RESULTS
-===============================================================================
-pgweb URL             : http://203.0.113.10
-Postgres Hostname DNS : postgres.internal.db-zone.local
-===============================================================================
+========================================
+BUILD VALIDATION RESULTS
+========================================
+
+NOTE: pgweb URL:         http://203.0.113.10/
+
+NOTE: Host:              postgres.internal.db-zone.local
+NOTE: Port:              5432
+NOTE: Database:          pagila
+NOTE: Username:          postgres
+NOTE: Password:          <24-character generated password>
+NOTE: SSL mode:          require
+
+NOTE: VM SSH:            gcloud compute ssh pgweb-vm --zone us-central1-a
 ```
+
+Run `./validate.sh` again any time to reprint them.
 
 ## Try it
 
-1. Get the password from Secret Manager:
-
-   ```bash
-   gcloud secrets versions access latest --secret=postgres-credentials \
-     | jq -r .password
-   ```
-
-2. Open the pgweb URL and connect with host
-   `postgres.internal.db-zone.local`, user `postgres`, that password, and
-   database `pagila`.
-3. Run the sample queries from the **Query** tab (`01-postgres/data/`):
+1. Open the pgweb URL and fill in the sign-in form with the values
+   `validate.sh` printed.
+2. Run the sample queries from the **Query** tab (`01-postgres/data/`):
 
    ```sql
    SELECT
