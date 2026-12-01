@@ -4,7 +4,7 @@
 # Deploys a lightweight VM for PostgreSQL administration using pgweb.
 #
 # This module:
-#   - Provisions an Ubuntu 24.04 VM in the PostgreSQL VPC
+#   - Provisions an Ubuntu 26.04 VM in the PostgreSQL VPC
 #   - Assigns a public IP for browser access and SSH administration
 #   - Injects database connection details via a startup script template
 #   - Applies firewall tags to allow HTTP and SSH access
@@ -17,7 +17,7 @@
 
 
 # ===============================================================================
-# COMPUTE INSTANCE: PGWEB VM (UBUNTU 24.04)
+# COMPUTE INSTANCE: PGWEB VM (UBUNTU 26.04)
 # ===============================================================================
 # - Hosts pgweb or similar PostgreSQL admin tooling
 # - Startup script configures connectivity to the private Cloud SQL instance
@@ -31,7 +31,7 @@ resource "google_compute_instance" "pgweb_vm" {
   # =============================================================================
   # BOOT DISK CONFIGURATION
   # =============================================================================
-  # - Boots from the latest Ubuntu 24.04 LTS image
+  # - Boots from the latest Ubuntu 26.04 LTS image
   # - Image is resolved dynamically via a data source
   # =============================================================================
   boot_disk {
@@ -102,12 +102,12 @@ resource "google_compute_instance" "pgweb_vm" {
 
 
 # ===============================================================================
-# DATA SOURCE: UBUNTU 24.04 LTS IMAGE
+# DATA SOURCE: UBUNTU 26.04 LTS IMAGE
 # ===============================================================================
-# - Resolves the latest Ubuntu 24.04 LTS image from the official project
+# - Resolves the latest Ubuntu 26.04 LTS image from the official project
 # - Using the family ensures security patches are picked up automatically
 # ===============================================================================
 data "google_compute_image" "ubuntu_latest" {
-  family  = "ubuntu-2404-lts-amd64"
+  family  = "ubuntu-2604-lts-amd64"
   project = "ubuntu-os-cloud"
 }

@@ -4,7 +4,7 @@
 # Provisions a private PostgreSQL Cloud SQL instance and supporting resources.
 #
 # This module:
-#   - Creates a PostgreSQL 15 Cloud SQL instance with private IP only
+#   - Creates a PostgreSQL 18 Cloud SQL instance with private IP only
 #   - Configures backups and a defined maintenance window
 #   - Creates a SQL-level postgres user with a generated password
 #   - Publishes a private DNS record for internal name resolution
@@ -19,7 +19,7 @@
 # ===============================================================================
 # CLOUD SQL INSTANCE: POSTGRESQL
 # ===============================================================================
-# - Managed PostgreSQL 15 database using private networking only
+# - Managed PostgreSQL 18 database using private networking only
 # - Attached to a custom VPC via Private Service Access
 # - Includes backup and maintenance policies
 # ===============================================================================
@@ -29,7 +29,8 @@ resource "google_sql_database_instance" "postgres" {
   region           = "us-central1"       # Region for compute + networking consistency
 
   settings {
-    tier = "db-f1-micro" # Cost-effective tier for testing and small workloads
+    edition = "ENTERPRISE"  # Enterprise Plus (PG16+ default) rejects shared-core tiers
+    tier    = "db-f1-micro" # Cost-effective tier for testing and small workloads
 
     ip_configuration {
       ipv4_enabled    = false                                         # Disable public IP access

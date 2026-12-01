@@ -110,13 +110,13 @@ def gutter_y(r):
 # id: (x, y, colour key, icon, title, subtitle[, "dashed"])
 NODES.update({
     "dl":       (COL[0], ROW[0], "navy", "file", "GitHub",
-                 "Pagila scripts, pgweb 0.11.12"),
+                 "Pagila scripts, pgweb 0.17.0"),
     "client":   (COL[1], ROW[0], "navy", "globe", "Browser",
                  "from the internet"),
     "secrets":  (COL[2], ROW[0], "store", "key", "Secret Manager",
                  "postgres-credentials"),
     "vm":       (COL[1], ROW[1], "amber", "monitor", "pgweb-vm",
-                 "Ubuntu 24.04, e2-small, public IP"),
+                 "Ubuntu 26.04, e2-small, public IP"),
     "dns":      (COL[0], ROW[2], "navy", "network", "Cloud DNS private zone",
                  "postgres.internal.db-zone.local"),
     "srv":      (COL[1], ROW[2], "purple", "database", "Cloud SQL for PostgreSQL",
@@ -141,7 +141,7 @@ EDGES = {
                  "PostgreSQL :5432", vm[4] + 14, gutter_y(1) + 6, "start"),
 }
 
-ALT = ("A browser reaches pgweb-vm, an Ubuntu 24.04 VM with a public IP, over HTTP. At boot the VM clones this repository for the Pagila scripts and downloads pgweb from GitHub, loads Pagila into Cloud SQL for PostgreSQL and serves pgweb, which connects on port 5432. The instance has no public IP: it is reached over VPC peering on a private address, and a private Cloud DNS zone gives that address a name. The password is in Secret Manager.")
+ALT = ("A browser reaches pgweb-vm, an Ubuntu 26.04 VM with a public IP, over HTTP. At boot the VM clones this repository for the Pagila scripts and downloads pgweb from GitHub, loads Pagila into Cloud SQL for PostgreSQL and serves pgweb, which connects on port 5432. The instance has no public IP: it is reached over VPC peering on a private address, and a private Cloud DNS zone gives that address a name. The password is in Secret Manager.")
 
 # ------------------------------------------------------------------------------
 # Rendering

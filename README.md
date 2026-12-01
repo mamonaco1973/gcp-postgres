@@ -13,14 +13,14 @@ IP gives you a browser client for it.
 | **Cloud SQL for PostgreSQL** | private IP, peered to `postgres-vpc` | `postgres-instance`, PostgreSQL 18, `db-f1-micro`, automated backups, Sunday 03:00 maintenance window; no public IP |
 | **Private service access** | `postgres-vpc` | a reserved /16 range peered to Google's service network, which is where the instance's private IP comes from |
 | **Cloud DNS private zone** | visible to `postgres-vpc` | `internal.db-zone.local`, with `postgres.internal.db-zone.local` pointing at the instance |
-| **pgweb-vm** | `postgres-subnet`, public IP | Ubuntu 24.04, `e2-small`, `us-central1-a`; loads Pagila, then serves pgweb 0.11.12 on port 80 |
+| **pgweb-vm** | `postgres-subnet`, public IP | Ubuntu 26.04, `e2-small`, `us-central1-a`; loads Pagila, then serves pgweb 0.17.0 on port 80 |
 | **Secret Manager** | global | `postgres-credentials`: the `postgres` user and password |
 
 ## Architecture
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="architecture-dark.svg">
-  <img alt="A browser reaches pgweb-vm, an Ubuntu 24.04 VM with a public IP, over HTTP. At boot the VM clones this repository for the Pagila scripts and downloads pgweb from GitHub, loads Pagila into Cloud SQL for PostgreSQL and serves pgweb, which connects on port 5432. The instance has no public IP: it is reached over VPC peering on a private address, and a private Cloud DNS zone gives that address a name. The password is in Secret Manager." src="architecture-light.svg">
+  <img alt="A browser reaches pgweb-vm, an Ubuntu 26.04 VM with a public IP, over HTTP. At boot the VM clones this repository for the Pagila scripts and downloads pgweb from GitHub, loads Pagila into Cloud SQL for PostgreSQL and serves pgweb, which connects on port 5432. The instance has no public IP: it is reached over VPC peering on a private address, and a private Cloud DNS zone gives that address a name. The password is in Secret Manager." src="architecture-light.svg">
 </picture>
 
 Regenerate with `python3 make_diagram.py`.
@@ -40,7 +40,7 @@ Regenerate with `python3 make_diagram.py`.
 2. The VM's startup script installs the PostgreSQL client, clones this
    repository, and loads Pagila into `postgres.internal.db-zone.local` with
    `psql`. Output is in `/tmp/db_load.log`.
-3. It downloads pgweb 0.11.12 from GitHub and runs it as a systemd service on
+3. It downloads pgweb 0.17.0 from GitHub and runs it as a systemd service on
    port 80. pgweb starts without a connection; you enter one when you open it.
 
 ## Firewall rules
